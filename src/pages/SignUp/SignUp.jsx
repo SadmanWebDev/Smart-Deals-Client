@@ -20,18 +20,29 @@ const SignUp = () => {
   };
 
   const handleSignInWithGoogle = () => {
-    signInWithGoogle()
-      .then(() => {
-        toast.success("Successfully SignIn!");
+    signInWithGoogle().then((result) => {
+      toast.success("Successfully SignIn!");
+      console.log(result);
+      const newUserData = {
+        name: result.user.displayName,
+        email: result.user.email,
+        photoURL: result.user.photoURL,
+      };
+      console.log(newUserData);
+
+      fetch("http://localhost:3000/users", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(newUserData),
       })
-      .catch((error) => {
-        console.log(error);
-      });
+        .then((res) => res.json())
+        .then((data) => console.log("NewUser Data:", data));
+    });
   };
 
   return (
     <div className="flex justify-center items-center min-h-screen text-primary">
-        <Toaster/>
+      <Toaster />
       <div className="card bg-base-100 w-full max-w-2xl shrink-0 shadow-2xl p-18">
         <h1 className="text-3xl font-semibold text-center">
           Register your account

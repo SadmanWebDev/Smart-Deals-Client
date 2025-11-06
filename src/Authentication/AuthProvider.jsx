@@ -31,6 +31,7 @@ const AuthProvider = ({ children }) => {
   };
 
   const baraija = () => {
+    setLoading(true)
     return signOut(auth)
   };
 

@@ -30,7 +30,7 @@ const Navbar = () => {
   const handleSignOut = () => {
     baraija()
       .then(() => toast.success("Successfully SignOut!"))
-      .catch((error) => console.log(error));
+      .catch();
   };
 
   return (
