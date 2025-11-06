@@ -27,12 +27,13 @@ const AuthProvider = ({ children }) => {
   };
 
   const signInWithGoogle = () => {
+    setLoading(true);
     return signInWithPopup(auth, googleProvider);
   };
 
   const baraija = () => {
-    setLoading(true)
-    return signOut(auth)
+    setLoading(true);
+    return signOut(auth);
   };
 
   useEffect(() => {

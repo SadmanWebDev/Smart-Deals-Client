@@ -69,11 +69,11 @@ const Navbar = () => {
       </div>
       <div className="navbar-end">
         {user ? (
-          <a type="button" onClick={handleSignOut} className="btn">
+          <a type="button" onClick={handleSignOut} className="btn btn-primary">
             SignOut
           </a>
         ) : (
-          <Link className="btn" to={"/signup"}>
+          <Link className="btn btn-primary" to={"/signup"}>
             Login
           </Link>
         )}

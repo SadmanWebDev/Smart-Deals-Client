@@ -22,6 +22,7 @@ const router = createBrowserRouter([
       {
         index: true,
         Component: Home,
+        loader: () => fetch("http://localhost:3000/latest-products")
       },
       {
         path: "all-products",
